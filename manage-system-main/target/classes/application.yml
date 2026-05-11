@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: manage-system
+  datasource:
+    url: jdbc:mysql://localhost:6666/manage_system
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: 123456
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 100MB
+
+server:
+  port: 8080
+
+mybatis:
+  # 确保路径与 XML 文件所在的文件夹匹配
+  mapper-locations: classpath:com.example.mapper/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+logging:
+  level:
+    root: INFO
+    org.example: DEBUG
+pagehelper:
+  helperDialect: mysql
+  reasonable: true
+  supportMethodsArguments: true
+  params: count=countSql

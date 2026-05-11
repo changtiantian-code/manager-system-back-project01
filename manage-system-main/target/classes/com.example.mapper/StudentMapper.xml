@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.example.mapper.StudentMapper">
+    <insert id="addStudent">
+        insert into student(name, no, gender, phone, degree, clazzId, idCard, isCollege, address, gradutionDate, createTime, updateTime) values
+        (
+          #{name}, #{no}, #{gender}, #{phone}, #{degree}, #{clazzId}, #{idCard}, #{isCollege}, #{address}, #{gradutionDate}, #{createTime}, #{updateTime}
+        )
+    </insert>
+    <delete id="deleteStudentByIds">
+        delete from student where id in
+        <foreach collection="ids" item="id" separator="," open="(" close=")">
+            #{id}
+        </foreach>
+    </delete>
+    <select id="getTable" resultType="com.example.pojo.Student">
+        select s.*, c.name as clazzName from student s left join class c on s.clazzId = c.id
+        <where>
+            <if test="name != null and name != ''">
+                s.name like concat('%', #{name}, '%')
+            </if>
+            <if test="degree != null">
+                and s.degree = #{degree}
+            </if>
+            <if test="clazzId != null">
+                and s.clazzId = #{clazzId}
+            </if>
+        </where>
+        ORDER BY s.updateTime DESC
+    </select>
+    <select id="getStudentById" resultType="com.example.pojo.Student">
+        select s.* from student s where s.id = #{id}
+    </select>
+</mapper>

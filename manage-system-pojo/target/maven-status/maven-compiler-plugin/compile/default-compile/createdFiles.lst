@@ -1,0 +1,12 @@
+com\example\pojo\Emp.class
+com\example\pojo\Clazz.class
+com\example\pojo\PageResult.class
+com\example\pojo\EmpExpr.class
+com\example\pojo\EmpParam.class
+com\example\pojo\ClassParam.class
+com\example\pojo\Result.class
+com\example\pojo\Student.class
+com\example\pojo\Dept.class
+com\example\pojo\JobOptions.class
+com\example\pojo\StudentParam.class
+com\example\pojo\Login.class

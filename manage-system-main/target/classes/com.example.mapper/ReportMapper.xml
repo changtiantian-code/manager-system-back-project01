@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.example.mapper.ReportMapper">
+    <select id="getEmpGender">
+        select
+            if (gender=1, '男', '女') as name, count(*) as value from emp
+        group by gender
+    </select>
+    <select id="getEmpJob" resultType="java.util.Map">
+        select
+            (case
+                 when e.job = 1 then '班主任'
+                 when e.job = 2 then '讲师'
+                 when e.job = 3 then '学工主管'
+                 when e.job = 4 then '教研主管'
+                 when e.job = 5 then '咨询师'
+                 else '其他' end) as pos,
+            count(*) as num
+            from emp e group by job order by num
+    </select>
+    <select id="getClassNum" resultType="java.util.Map">
+        select c.name as name, count(s.id) as value
+        from class as c left join student as s
+        on c.id = s.clazzId
+        group by c.name
+        having count(s.id) > 0
+        order by value desc
+    </select>
+    <select id="getStuDregee" resultType="java.util.Map">
+        select
+            (case
+                 when degree = 1 then '初中'
+                 when degree = 2 then '高中'
+                 when degree = 3 then '大专'
+                 when degree = 4 then '本科'
+                  when degree = 5 then '硕士'
+                  when degree = 6 then '博士'
+                 else '其他' end) as name,
+            count(*) as value
+            from student as s group by degree order by value
+    </select>
+</mapper>
